@@ -1,1 +1,40 @@
+# phase1/fspl_curve.py
 
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 距离
+d_m = np.linspace(1,1000,1000)
+
+# m -> km
+d_km = d_m / 1000
+
+# MHz
+freqs = {
+    "2.4 GHz":2400,
+    "28 GHz":28000,
+    "60 GHz":60000
+}
+
+Pt = 0  # dBm
+
+plt.figure(figsize=(8,5))
+
+for label,f in freqs.items():
+
+    fspl = 20*np.log10(d_km) + \
+           20*np.log10(f) + \
+           32.44
+
+    Pr = Pt - fspl
+
+    plt.plot(d_m,Pr,label=label)
+
+plt.xlabel("Distance (m)")
+plt.ylabel("Received Power (dBm)")
+plt.title("Received Power vs Distance")
+plt.grid(True)
+plt.legend()
+
+plt.tight_layout()
+plt.show()
